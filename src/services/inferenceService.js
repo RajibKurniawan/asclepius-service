@@ -1,5 +1,5 @@
-import * as tf from '@tensorflow/tfjs-node';
-import InputError from '../exceptions/InputError.js';
+import * as tf from "@tensorflow/tfjs-node";
+import InputError from "../exceptions/InputError.js";
 
 const predictClassification = async (model, image) => {
   try {
@@ -12,12 +12,12 @@ const predictClassification = async (model, image) => {
     const prediction = model.predict(tensor);
     const score = prediction.dataSync()[0];
 
-    const result = score > 0.5 ? 'Cancer' : 'Non-cancer';
+    const result = score > 0.5 ? "Cancer" : "Non-cancer";
 
     const suggestion =
-      result === 'Cancer'
-        ? 'Segera periksa ke dokter!'
-        : 'Penyakit kanker tidak terdeteksi.';
+      result === "Cancer"
+        ? "Segera periksa ke dokter!"
+        : "Penyakit kanker tidak terdeteksi.";
 
     const finalResult = {
       result,
@@ -26,7 +26,7 @@ const predictClassification = async (model, image) => {
 
     return finalResult;
   } catch (error) {
-    throw new InputError(`Terjadi kesalahan input: ${error.message}`);
+    throw new InputError(`Terjadi kesalahan dalam melakukan prediksi`);
   }
 };
 

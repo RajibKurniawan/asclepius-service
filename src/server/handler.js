@@ -20,6 +20,8 @@ export const postPredictHandler = async (request, h) => {
     createdAt,
   };
 
+  await storeData(data);
+
   const response = h.response({
     status: 'success',
     message: 'Model is predicted successfully',

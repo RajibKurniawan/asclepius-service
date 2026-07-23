@@ -1,15 +1,16 @@
-import { postPredictHandler } from './handler.js';
+import { postPredictHandler } from "./handler.js";
 
 const routes = [
   {
-    method: 'POST',
-    path: '/predict',
+    method: "POST",
+    path: "/predict",
     handler: postPredictHandler,
     options: {
       payload: {
         // Allow image upload
-        allow: 'multipart/form-data',
+        allow: "multipart/form-data",
         multipart: true,
+        maxBytes: 1000000,
       },
     },
   },
