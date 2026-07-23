@@ -19,12 +19,10 @@ const predictClassification = async (model, image) => {
         ? "Segera periksa ke dokter!"
         : "Penyakit kanker tidak terdeteksi.";
 
-    const finalResult = {
+    return {
       result,
       suggestion,
     };
-
-    return finalResult;
   } catch (error) {
     throw new InputError(`Terjadi kesalahan dalam melakukan prediksi`);
   }

@@ -1,7 +1,6 @@
 import crypto from 'crypto';
 import predictClassification from '../services/inferenceService.js';
-import storeData from '../services/storeData.js';
-import getHistoriesData from '../services/getHistoriesData.js';
+import firestore from '../services/firestore.js';
 
 export const postPredictHandler = async (request, h) => {
   const { image } = request.payload;
@@ -22,7 +21,7 @@ export const postPredictHandler = async (request, h) => {
     createdAt,
   };
 
-  await storeData(data);
+  await firestore.storeData(data);
 
   const response = h.response({
     status: 'success',
@@ -35,7 +34,7 @@ export const postPredictHandler = async (request, h) => {
 };
 
 export const getPredictionHistoriesHandler = async () => {
-  const histories = await getHistoriesData();
+  const histories = await firestore.getHistoriesData();
 
   return {
     status: 'success',
