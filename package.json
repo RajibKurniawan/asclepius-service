@@ -1,0 +1,29 @@
+{
+    "name": "asclepius-service",
+    "version": "1.0.0",
+    "description": "Backend API for skin cancer detection using machine learning on Google Cloud.",
+    "keywords": [
+        "skin-cancer",
+        "machine-learning",
+        "backend",
+        "nodejs",
+        "google-cloud",
+        "api",
+        "healthcare"
+    ],
+    "homepage": "https://github.com/RajibKurniawan/asclepius-service",
+    "bugs": {
+        "url": "https://github.com/RajibKurniawan/asclepius-service/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/RajibKurniawan/asclepius-service.git"
+    },
+    "license": "ISC",
+    "author": "Rajib Kurniawan",
+    "type": "module",
+    "main": "src/server.js",
+    "scripts": {
+        "test": "jest"
+    }
+}
