@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import predictClassification from '../services/inferenceService.js';
+import storeData from '../services/storeData.js';
 
 export const postPredictHandler = async (request, h) => {
   const { image } = request.payload;
