@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import predictClassification from '../services/inferenceService.js';
 import storeData from '../services/storeData.js';
+import getHistoriesData from '../services/getHistoriesData.js';
 
 export const postPredictHandler = async (request, h) => {
   const { image } = request.payload;
@@ -31,4 +32,13 @@ export const postPredictHandler = async (request, h) => {
 
   response.code(201);
   return response;
+};
+
+export const getPredictionHistoriesHandler = async () => {
+  const histories = await getHistoriesData();
+
+  return {
+    status: 'success',
+    data: histories,
+  };
 };

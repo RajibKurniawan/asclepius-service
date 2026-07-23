@@ -1,6 +1,4 @@
-import { Firestore } from '@google-cloud/firestore';
-
-const db = new Firestore();
+import db from "./firestore";
 
 const storeData = async (data) => {
   const predictionCollection = db.collection('prediction');
